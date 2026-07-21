@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - Notes App{% endblock %}
+
+{% block content %}
+    <h1>My Registrations</h1>
+
+    <!-- Add registration form -->
+    <form action="/add-registration" method="POST" style="margin-bottom: 30px;">
+        <input type="text" name="fname" placeholder="firstname" required>
+        <br><br>
+        <button type="submit">Add registration</button>
+    </form>
+
+    <!-- Display registrations -->
+    {% if registrations %}
+        {% for reg in registrations %}
+        <div class="note-card">
+            <p>{{ reg.firstname }}</p>
+            <a href="/delete-registration/{{ reg.id }}" class="delete-btn"
+                onclick="return confirm('Delete this registration?')">Delete</a>
+        </div>
+        {% endfor %}
+    {% else %}
+        <p>No registrations yet. Add one above!</p>
+    {% endif %}
+
+{% endblock %}

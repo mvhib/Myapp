@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block title %}My Notes{% endblock %}
+
+{% block content %}
+
+    <div class="page-header">
+        <h1>📝 My Notes</h1>
+    </div>
+
+    <div class="note-form-card">
+        <h2>Add a new note</h2>
+        <form action="{{ url_for('notes.add_note') }}" method="POST">
+            {{ form.hidden_tag() }}
+
+            <div class="form-group">
+                {{ form.title.label }}
+                {{ form.title(placeholder='Note title') }}
+                {% for error in form.title.errors %}
+                    <span class="field-error">{{ error }}</span>
+                {% endfor %}
+            </div>
+
+            <div class="form-group">
+                {{ form.content.label }}
+                {{ form.content(placeholder='Write your note here...') }}
+                {% for error in form.content.errors %}
+                    <span class="field-error">{{ error }}</span>
+                {% endfor %}
+            </div>
+
+            {{ form.submit(class='btn btn-primary',
+               style='width: auto; padding: 11px 30px;') }}
+        </form>
+    </div>
+
+    {% if notes %}
+        <div class="notes-list">
+            {% for note in notes %}
+            <div class="note-card">
+                <div>
+                    <h3>{{ note.title }}</h3>
+                    <p>{{ note.content }}</p>
+                    <small style="color: var(--muted); font-size: 0.8rem;">
+                        🕒 {{ note.date_created.strftime('%B %d, %Y')
+                             if note.date_created else 'No date' }}
+                    </small>
+                </div>
+                <a href="{{ url_for('notes.delete_note', id=note.id) }}"
+                   class="btn btn-small btn-danger"
+                   onclick="return confirm('Delete this note?')">Delete</a>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <h2>📭 No notes yet</h2>
+            <p>Add your first note using the form above!</p>
+        </div>
+    {% endif %}
+
+{% endblock %}
